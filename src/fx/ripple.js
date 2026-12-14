@@ -33,7 +33,7 @@ function fxRipple(img, opts) {
     const drops = [], data = new Float32Array(18);
     let raf = 0, seen = false, last = null;
     new ResizeObserver(() => {
-      const w = img.offsetWidth, h = img.offsetHeight, dpr = Math.min(devicePixelRatio || 1, 1.5);
+      const w = img.offsetWidth, h = img.offsetHeight, dpr = Math.min(devicePixelRatio || 1, 2);
       Object.assign(cv.style, { left: img.offsetLeft + "px", top: img.offsetTop + "px", width: w + "px", height: h + "px", borderRadius: getComputedStyle(img).borderRadius });
       cv.width = w * dpr; cv.height = h * dpr;
       gl.viewport(0, 0, cv.width, cv.height);

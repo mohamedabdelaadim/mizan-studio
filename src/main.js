@@ -40,7 +40,7 @@ const dialog = document.querySelector(".detail"), curtain = document.querySelect
 let open = 0, busy = false;
 const fill = () => {
   const p = P[open], [t, meta, text] = p[lang()];
-  dialog.querySelector("img").src = `/img/${p.img}-s.webp`;
+  Object.assign(dialog.querySelector("img"), { sizes: "(max-width:860px) 100vw, 60vw", srcset: `/img/${p.img}-s.webp 1080w, /img/${p.img}-m.webp 1600w, /img/${p.img}.webp 2880w`, src: `/img/${p.img}-m.webp` });
   dialog.querySelector("h3").textContent = t;
   dialog.querySelector("#det-meta").textContent = meta;
   dialog.querySelector("#det-text").textContent = text;
